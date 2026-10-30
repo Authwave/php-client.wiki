@@ -20,9 +20,13 @@ Check that the client key belongs to this provider deployment and that the sessi
 
 Cipher failures can originate in the Cipher dependency. The declared `ResponseCipherDecryptionException` is not currently used to wrap failures in `Authenticator`; do not rely on catching only that type. Log failures through the application's error handling without logging client secrets or encrypted authentication URLs, and offer a fresh login.
 
-## The destination is unexpected
+## Login returns to an unexpected page
 
-Check the deployment's configured return URI at the provider as well as any `setReturnUri()` call in the application. The client sends the requested path, but the provider selects the eventual destination. See [[Provider configuration and return URIs]].
+Call `setReturnUri()` before `login()` to request a particular route. Without an override, the PHP client requests the current URI. The provider accepts root-relative paths and absolute URLs on the deployment's configured client origin. A query-only or fragment-only login destination uses the deployment's configured return path.
+
+If the destination is invalid or points to another origin, the provider uses the deployment's default return URI. Check the scheme, host and effective port of an absolute destination, and use `/members/` rather than `members/` for an application path. See [[Provider configuration and return URIs]] for examples.
+
+The destination route must construct `Authenticator` before output and have access to the same application session that started login.
 
 ## A callback did not run again
 

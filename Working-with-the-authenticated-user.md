@@ -41,19 +41,13 @@ $allFields = $user->getKvp();
 echo htmlspecialchars($displayName, ENT_QUOTES, "UTF-8");
 ```
 
-`getData()` returns a string or `null` when the field is absent. `getKvp()` returns the complete custom-field array. Fields are only available if the provider includes them in the authentication response's `kvp` value. The sibling provider's current login-success response supplies `id` and `email`, so do not assume extra fields will be present.
+`getData()` returns a string or `null` when the field is absent. `getKvp()` returns the complete custom-field array. Fields are only available if the provider includes them in the authentication response's `kvp` value. The Authwave provider supplies `id` and `email`; treat custom fields as optional.
 
 Escape user data when inserting it into HTML, just as we would any other dynamic content.
 
 ## Keeping permissions in the application
 
 A successful login identifies the visitor. Before showing a private record or allowing a change, check that this user has the required access in our application. For example, load an order using both its order ID and the authenticated user's ID.
-
-## Moving from older examples
-
-Use `getAuthUser()` and the `AuthUser` type in new code. `getUser()` emits an `E_USER_DEPRECATED` notice, and `User` is a deprecated compatibility subclass of `AuthUser`.
-
-Read identity through `$auth->getAuthUser()->id` and `$auth->getAuthUser()->email`. The current `Authenticator` does not provide the `getId()`, `getEmail()` or `getField()` convenience methods shown in some older examples.
 
 ---
 

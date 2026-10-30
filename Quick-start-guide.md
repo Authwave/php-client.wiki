@@ -59,7 +59,7 @@ exit;
 
 `login()` normally sends a redirect and ends the request. The final redirect handles a visitor who is already logged in.
 
-The requested return path must be supported by your provider configuration. See [[Provider configuration and return URIs]] for the distinction between the path sent by the client and the return URI selected by the provider.
+Here `setReturnUri("/")` returns the visitor to the application's home page. The provider resolves this path against the deployment's configured client URI. Each return route must load `auth.php` before output so it can complete authentication. See [[Provider configuration and return URIs]] for destinations, query strings and fragments.
 
 ## 5. Show the visitor's state
 

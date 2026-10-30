@@ -6,7 +6,9 @@ We construct `Authenticator` early in each request, before sending any output. O
 
 When the visitor chooses to log in, `login()` creates a token, stores it in the application session and redirects the browser to the provider. The request contains an encrypted message and the deployment ID taken from our client key.
 
-After authentication, the provider sends the browser back with an `AUTHWAVE_RESPONSE_DATA` query parameter. Constructing `Authenticator` on this return request decrypts the response using the stored token and the client secret. The client stores the user, invokes `onAuthenticated` if one was supplied, then redirects to the same URI with the response parameter removed.
+The requested return destination defaults to the current request URI. We can choose another application route with `setReturnUri()` before starting login. The provider validates the destination against the deployment's configured client origin and remembers it through the authentication steps.
+
+After authentication, the provider sends the browser to that destination with an `AUTHWAVE_RESPONSE_DATA` query parameter. Constructing `Authenticator` on this return request decrypts the response using the stored token and the client secret. The client stores the user, invokes `onAuthenticated` if one was supplied, then redirects to the same URI with the response parameter removed.
 
 On the next request we read the user from the session. There is no need to process the encrypted response ourselves.
 

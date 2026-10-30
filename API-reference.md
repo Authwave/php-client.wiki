@@ -23,7 +23,7 @@ Construction restores session data and processes an incoming response. It may in
 | `getAuthUser(): AuthUser` | Returns the user, or throws `NotLoggedInException`. |
 | `login(?Token $token = null): void` | Stores a token and redirects; returns immediately if already logged in. |
 | `logout(null\|string\|Psr\Http\Message\UriInterface $redirectTo = null, ?Token $token = null): void` | Clears stored and in-memory authentication, then starts provider logout. Uses the explicit destination, then a configured return URI, then the provider default. The default fake email uses local logout. See [[Logging out]]. |
-| `setReturnUri(string $uri): void` | Changes the requested return value for subsequent provider URI generation. |
+| `setReturnUri(string $uri): void` | Sets the requested login destination and the default logout destination. See [[Provider configuration and return URIs]]. |
 | `getLoginUri(Token $token): ProviderUri\BaseProviderUri` | Builds a login URI without storing the token or redirecting. |
 | `getAdminUri(): Psr\Http\Message\UriInterface` | Builds the provider's `/admin/` URI. |
 | `fakeLogin(string $userId, ?string $email = null, string $redirectTo = "/"): void` | Stores synthetic user data and redirects. Development use only. |
@@ -53,7 +53,7 @@ The callback accepts an `AuthUser`. See [[Responding to a new authentication]] f
 
 `RedirectHandler::redirect(UriInterface $uri, int $code = 303): void` sends a redirect and exits by default. See [[Sessions and redirects]].
 
-`SessionData` accepts an optional `Token` and `ResponseData\BaseResponseData`. Its methods are `getToken()`, `getData()`, `hasInvokedAuthenticationCallback()` and `markAuthenticationCallbackInvoked()`. Reading an absent token or response throws `NotLoggedInException`.
+`SessionData` accepts an optional `Token`, `ResponseData\BaseResponseData` and `?string $returnQuery`. Its methods are `getToken()`, `getData()`, `getReturnQuery()`, `hasInvokedAuthenticationCallback()` and `markAuthenticationCallbackInvoked()`. The saved query string is used when removing the authentication response from the URI. Reading an absent token or response throws `NotLoggedInException`.
 
 ## Supporting exchange objects
 
