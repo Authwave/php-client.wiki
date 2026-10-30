@@ -61,7 +61,7 @@ The `test` script runs PHPUnit, PHPStan, PHP_CodeSniffer and PHPMD. To run only 
 composer phpunit
 ```
 
-The unit tests cover client-side behaviour with controlled sessions and redirects. They do not establish that a particular provider deployment completes login, logout or profile changes. Exercise those browser flows against the provider version used by the application as well.
+The unit tests cover client-side behaviour with controlled sessions and redirects. They do not establish that a particular provider deployment completes login or logout. Exercise those browser flows against the provider version used by the application as well.
 
 ---
 

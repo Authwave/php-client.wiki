@@ -28,9 +28,11 @@ Check the deployment's configured return URI at the provider as well as any `set
 
 Restoring a user from a session does not invoke `onAuthenticated`. The callback is also marked before execution, so a thrown exception does not cause it to be retried when the same response is processed again. See [[Responding to a new authentication]].
 
-## Logout or profile navigation fails
+## Logout returns to an unexpected page
 
-These helpers have current client/provider integration limitations. See [[Logging out]] and [[Provider links]] before treating the failure as a configuration problem.
+An explicit destination passed to `logout()` takes priority over `setReturnUri()`. Without either setting, the provider uses the deployment's configured client return URI with `do=logout`. A query-only destination uses the current request path. See [[Logging out]] for examples and destination precedence.
+
+The signed-out page should display the result without calling `logout()` again. A custom redirect handler should transfer control out of the current request after the client clears its authentication state.
 
 ---
 

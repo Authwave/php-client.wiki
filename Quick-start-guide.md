@@ -81,7 +81,7 @@ else {
 
 Visit the application through your configured web server, choose **Log in**, and complete authentication at the provider. On return, the client stores the user and removes the encrypted response from the address bar with a redirect.
 
-We now have the user's identity available on subsequent requests. Before adding a logout button, read [[Logging out]] for the current implementation's limitations.
+We now have the user's identity available on subsequent requests. Continue with [[Logging out]] to add a sign-out action and choose where visitors return afterwards.
 
 ---
 

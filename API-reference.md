@@ -22,11 +22,10 @@ Construction restores session data and processes an incoming response. It may in
 | `isLoggedIn(): bool` | Reports whether this instance has a user. |
 | `getAuthUser(): AuthUser` | Returns the user, or throws `NotLoggedInException`. |
 | `login(?Token $token = null): void` | Stores a token and redirects; returns immediately if already logged in. |
-| `logout(?Token $token = null): void` | Starts provider logout, with a special local branch for the default fake email. See [[Logging out]]. |
+| `logout(null\|string\|Psr\Http\Message\UriInterface $redirectTo = null, ?Token $token = null): void` | Clears stored and in-memory authentication, then starts provider logout. Uses the explicit destination, then a configured return URI, then the provider default. The default fake email uses local logout. See [[Logging out]]. |
 | `setReturnUri(string $uri): void` | Changes the requested return value for subsequent provider URI generation. |
 | `getLoginUri(Token $token): ProviderUri\BaseProviderUri` | Builds a login URI without storing the token or redirecting. |
 | `getAdminUri(): Psr\Http\Message\UriInterface` | Builds the provider's `/admin/` URI. |
-| `getProfileUri(?Token $token = null): Psr\Http\Message\UriInterface` | Builds a profile URI; see the limitations in [[Provider links]]. |
 | `fakeLogin(string $userId, ?string $email = null, string $redirectTo = "/"): void` | Stores synthetic user data and redirects. Development use only. |
 | `getUser(): User` | Deprecated compatibility method; emits `E_USER_DEPRECATED`. |
 
@@ -62,7 +61,7 @@ The callback accepts an `AuthUser`. See [[Responding to a new authentication]] f
 
 `Token::decode(string $base64cipher)` is a separate lower-level decoder. It uses the request IV and accepts `uuid` or `id` with an optional `fields` array. The authenticator's return processing instead uses the secret session IV and reads `id`, `email` and optional `kvp`. Use the authenticator for the normal login flow rather than substituting this decoder.
 
-The `ProviderUri` namespace contains `LoginUri`, `LogoutUri`, `ProfileUri`, `AdminUri` and their abstract `BaseProviderUri`. These extend the HTTP URI implementation and build the provider requests described in [[Provider configuration and return URIs]].
+The `ProviderUri` namespace contains `LoginUri`, `LogoutUri`, `AdminUri` and their abstract `BaseProviderUri`. These extend the HTTP URI implementation and build the provider requests described in [[Provider configuration and return URIs]].
 
 `ResponseData\UserResponseData` exposes `getId()`, `getEmail()`, `getField(string $name)` and `getAllFields()`. Its base class exposes `getMessage(): ?string`. Application code normally uses `AuthUser` instead.
 
