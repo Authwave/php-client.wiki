@@ -24,7 +24,7 @@ The [[Quick start guide]] shows the complete setup, including Composer, the clie
 
 + Starting the provider login flow and handling the encrypted return request.
 + Restoring an authenticated user from the PHP session.
-+ Reading the user's ID, email address and any supplied custom fields.
++ Reading the user's ID and email address.
 + Calling application code when a new authentication completes.
 + Building provider URIs and accepting custom session and redirect handlers.
 

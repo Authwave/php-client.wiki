@@ -16,7 +16,7 @@ On the next request we read the user from the session. There is no need to proce
 
 `Authenticator` is the main entry point. Most applications only need its `login()`, `isLoggedIn()` and `getAuthUser()` methods, together with an optional authentication callback.
 
-`AuthUser` contains the user's ID, email address and custom fields. It is a snapshot of the data received during authentication, rather than a live connection to the provider.
+`AuthUser` contains the user's ID and email address. It is a snapshot of the data received during authentication, rather than a live connection to the provider.
 
 `SessionData`, `Token` and the provider URI classes support the exchange. We usually let `Authenticator` create these for us. They are available when an integration needs more control, as described in [[Sessions and redirects]] and the [[API reference]].
 

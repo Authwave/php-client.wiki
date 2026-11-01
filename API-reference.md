@@ -33,12 +33,10 @@ The callback accepts an `AuthUser`. See [[Responding to a new authentication]] f
 
 ## AuthUser
 
-`Authwave\AuthUser` is constructed with `string $id`, `string $email` and an optional `array<string, string> $kvp = []`.
+`Authwave\AuthUser` is constructed with `string $id`, `string $email`.
 
 + `public readonly string $id`
 + `public readonly string $email`
-+ `getData(string $key): ?string`
-+ `getKvp(): array` returning `array<string, string>`
 
 `Authwave\User` is a deprecated subclass retained for compatibility.
 
@@ -59,11 +57,11 @@ The callback accepts an `AuthUser`. See [[Responding to a new authentication]] f
 
 `Token` accepts a secret string and optional session and request `GT\Cipher\InitVector` objects. `getIv()` and `getSecretIv()` return those vectors. `generateRequestCipher(string $message = "")` returns a `GT\Cipher\CipherText`.
 
-`Token::decode(string $base64cipher)` is a separate lower-level decoder. It uses the request IV and accepts `uuid` or `id` with an optional `fields` array. The authenticator's return processing instead uses the secret session IV and reads `id`, `email` and optional `kvp`. Use the authenticator for the normal login flow rather than substituting this decoder.
+`Token::decode(string $base64cipher)` is a separate lower-level decoder. It uses the request IV and accepts `uuid` or `id`. The authenticator's return processing instead uses the secret session IV and reads `id`, `email`. Use the authenticator for the normal login flow rather than substituting this decoder.
 
 The `ProviderUri` namespace contains `LoginUri`, `LogoutUri`, `AdminUri` and their abstract `BaseProviderUri`. These extend the HTTP URI implementation and build the provider requests described in [[Provider configuration and return URIs]].
 
-`ResponseData\UserResponseData` exposes `getId()`, `getEmail()`, `getField(string $name)` and `getAllFields()`. Its base class exposes `getMessage(): ?string`. Application code normally uses `AuthUser` instead.
+`ResponseData\UserResponseData` exposes `getId()` and `getEmail()`. Its base class exposes `getMessage(): ?string`. Application code normally uses `AuthUser` instead.
 
 ## Exceptions
 
